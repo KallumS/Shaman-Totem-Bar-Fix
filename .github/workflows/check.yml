@@ -1,0 +1,22 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lua, as the game has it
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1
+      - name: Every script can be read
+        run: |
+          git ls-files -z '*.lua' | xargs -0 -n1 luac5.1 -p
